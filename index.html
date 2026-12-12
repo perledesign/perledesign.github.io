@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perle Design — Portfolio</title>
+  <meta name="description" content="Perle Design : logos, logos e-sport et art abstrait. Toutes mes dernières créations, faites moi-même." />
+  <meta name="theme-color" content="#0a080d" />
+  <link rel="icon" href="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-180x180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- Fond animé -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-1"></div>
+    <div class="aurora-2"></div>
+    <div class="aurora-3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <a href="#" class="brand" aria-label="Perle Design — accueil">
+      <img class="brand-mark" src="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-192x192.png" alt="" width="28" height="28" />
+      <span class="brand-name">Perle</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">design</span>
+    </a>
+    <nav class="nav-mid" aria-label="Navigation principale">
+      <a href="#work">Réalisations</a>
+      <a href="#services">Services</a>
+      <a href="carriere.html">Carrière</a>
+      <a href="wallpaper-engine.html">Wallpaper Engine</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">
+      <span class="nav-cta-dot"></span>
+      Me contacter
+    </a>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="kicker reveal">
+          <span class="kicker-line"></span>
+          portfolio — perle design
+        </span>
+        <h1 class="hero-title reveal">
+          Je l'ai fait<br />
+          moi-même,<br />
+          <span class="accent-word">vous aimez<span class="accent-dot">&nbsp;?</span></span>
+        </h1>
+        <p class="hero-sub reveal">
+          Bienvenue sur mon portfolio&nbsp;! Ici vous retrouverez toutes mes dernières
+          créations&nbsp;: des logos, des designs abstraits… etc.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#work" class="btn btn-primary">
+            Voir mes réalisations
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <!-- Pile de cartes : remplie automatiquement avec les créations de la grille « Réalisations » -->
+        <div class="ps" id="ps">
+          <div class="ps-stack" id="ps-stack" aria-label="Pile de créations. Glissez la carte du dessus, ou utilisez les flèches gauche et droite."></div>
+          <div class="ps-bar">
+            <span class="ps-counter" id="ps-counter" aria-live="polite">01 / 01</span>
+            <div class="ps-controls" role="toolbar" aria-label="Contrôles de la pile">
+              <button class="ps-btn" id="ps-prev" title="Précédente" aria-label="Précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+              <button class="ps-btn" id="ps-shuffle" title="Mélanger" aria-label="Mélanger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></button>
+              <button class="ps-btn ps-btn-main" id="ps-play" title="Lecture automatique" aria-label="Lancer la lecture automatique" aria-pressed="false">
+                <span class="ps-ico-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+                <span class="ps-ico-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></span>
+              </button>
+              <button class="ps-btn" id="ps-zoom" title="Voir la fiche" aria-label="Voir la fiche de la création"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+              <button class="ps-btn" id="ps-next" title="Suivante" aria-label="Suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANDE DÉFILANTE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Logos</span><span class="dot">✦</span>
+        <span>Art abstrait</span><span class="dot">✦</span>
+        <span>Logos e-sport</span><span class="dot">✦</span>
+        <span>Designs sur mesure</span><span class="dot">✦</span>
+        <span>Fait main</span><span class="dot">✦</span>
+        <span>Logos</span><span class="dot">✦</span>
+        <span>Art abstrait</span><span class="dot">✦</span>
+        <span>Logos e-sport</span><span class="dot">✦</span>
+        <span>Designs sur mesure</span><span class="dot">✦</span>
+        <span>Fait main</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="services">
+      <header class="sec-head reveal">
+        <span class="sec-tag">— Services</span>
+        <h2 class="sec-title">Ce que je <span class="accent-text">crée</span> pour vous</h2>
+      </header>
+
+      <div class="srv-grid">
+        <article class="srv reveal">
+          <div class="srv-num">01</div>
+          <div class="srv-body">
+            <h3>Logo</h3>
+            <p>Un logo simple, fort et mémorable. Pensé pour rester lisible partout&nbsp;: réseaux, site, impression.</p>
+          </div>
+          <div class="srv-line"></div>
+        </article>
+        <article class="srv reveal">
+          <div class="srv-num">02</div>
+          <div class="srv-body">
+            <h3>Logo e-sport</h3>
+            <p>Un emblème percutant pour votre team ou votre structure, comme RZN ou Eternal.</p>
+          </div>
+          <div class="srv-line"></div>
+        </article>
+        <article class="srv reveal">
+          <div class="srv-num">03</div>
+          <div class="srv-body">
+            <h3>Art abstrait</h3>
+            <p>Des visuels abstraits uniques&nbsp;: fond d'écran, affiche, ou simplement pour le plaisir des yeux.</p>
+          </div>
+          <div class="srv-line"></div>
+        </article>
+        <article class="srv srv-feat reveal">
+          <div class="srv-num">04</div>
+          <div class="srv-body">
+            <h3>Pack identité <span class="srv-badge">Best</span></h3>
+            <p>Logo + visuel abstrait assorti. Une identité complète et cohérente, de A à Z.</p>
+          </div>
+          <div class="srv-line"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ RÉALISATIONS ============
+         Pour ajouter une création : copie un bloc <figure> entier et change :
+         - data-cat  : "logo" ou "abstrait"
+         - src        : image miniature (768px)
+         - data-full  : image en grand (1536px)
+         - alt + w-meta : le nom
+         - data-sub   : sous-titre de la fiche (ex. Abstract Design)
+         - data-desc  : description affichée dans la fiche
+    -->
+    <section id="work" class="work">
+      <header class="sec-head sec-head-row reveal">
+        <div>
+          <span class="sec-tag">— Réalisations</span>
+          <h2 class="sec-title">Mes <span class="accent-text">réalisations</span></h2>
+          <p class="sec-aside">Toutes mes dernières réalisations sont présentes ici. Cliquez sur une création pour la voir en grand.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrer les réalisations">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Tout <span class="filter-count"></span></button>
+          <button class="filter" data-filter="logo" role="tab" aria-selected="false">Logo <span class="filter-count"></span></button>
+          <button class="filter" data-filter="abstrait" role="tab" aria-selected="false">Art abstrait <span class="filter-count"></span></button>
+        </div>
+      </header>
+
+      <div class="work-grid" id="work-grid">
+        <figure class="work-item reveal" data-sub="Logo Design" data-desc="Création d'un logo intitulé «&nbsp;PERLE DESIGN LOGO&nbsp;» par Perle Design" data-cat="logo">
+          <div class="work-frame">
+            <img src="https://www.perledesign.fr/wp-content/uploads/2026/05/050526-768x768.png" data-full="https://www.perledesign.fr/wp-content/uploads/2026/05/050526-1536x1536.png" alt="Perle Design — Logo" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Perle Design Logo</span><span class="w-cat">logo</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;DO YOU LOVE ME ?&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/do-you-love-me.png" data-full="assets/img/hd/do-you-love-me.png" alt="Do You Love Me ?" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Do You Love Me&nbsp;?</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Logo Design" data-desc="Création d'un logo intitulé «&nbsp;RZN ESPORT LOGO PROTOTYPE&nbsp;» par Perle Design" data-cat="logo">
+          <div class="work-frame">
+            <img src="assets/img/mini/rzn-esport-logo-prototype.png" data-full="assets/img/hd/rzn-esport-logo-prototype.png" alt="RZN Esport — Logo prototype" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">RZN Esport Logo Prototype</span><span class="w-cat">logo</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Logo Design" data-desc="Création d'un logo intitulé «&nbsp;ONYX LOGO PROTOTYPE&nbsp;» par Perle Design" data-cat="logo">
+          <div class="work-frame">
+            <img src="assets/img/mini/onyx-logo-prototype.png" data-full="assets/img/hd/onyx-logo-prototype.png" alt="Onyx — Logo prototype" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Onyx Logo Prototype</span><span class="w-cat">logo</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Logo Design" data-desc="Création d'un logo intitulé «&nbsp;ETERNAL ESPORT LOGO&nbsp;» par Perle Design" data-cat="logo">
+          <div class="work-frame">
+            <img src="assets/img/mini/eternal-esport-logo.png" data-full="assets/img/hd/eternal-esport-logo.png" alt="Eternal Esport — Logo" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Eternal Esport Logo</span><span class="w-cat">logo</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;PERLE DESIGN&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/perle-design-abstrait.png" data-full="assets/img/hd/perle-design-abstrait.png" alt="Perle Design — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Perle Design</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;WHAT THE F*CK&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/what-the-f.png" data-full="assets/img/hd/what-the-f.png" alt="What The F*ck — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">What The F*ck</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;DARKNESS WORLD VISION&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/darkness-world-vision.png" data-full="assets/img/hd/darkness-world-vision.png" alt="Darkness World Vision — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Darkness World Vision</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;WAKE UP !&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/wake-up.png" data-full="assets/img/hd/wake-up.png" alt="Wake Up ! — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Wake Up&nbsp;!</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;FLUID EFFECT&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/fluid-effect.png" data-full="assets/img/hd/fluid-effect.png" alt="Fluid Effect — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Fluid Effect</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;EARTH DESIGN&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/earth-design.png" data-full="assets/img/hd/earth-design.png" alt="Earth Design — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Earth Design</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+
+        <figure class="work-item reveal" data-sub="Abstract Design" data-desc="Création d'un design abstrait intitulé «&nbsp;NEVER GIVE UP&nbsp;» par Perle Design" data-cat="abstrait">
+          <div class="work-frame">
+            <img src="assets/img/mini/never-give-up.png" data-full="assets/img/hd/never-give-up.png" alt="Never Give Up — Design abstrait" loading="lazy" />
+          </div>
+          <figcaption><span class="w-meta">Never Give Up</span><span class="w-cat">art abstrait</span><span class="w-arrow">↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============
+         ⚠️ Remplace "contact.perledesign@gmail.com" (2 fois ci-dessous) par ton vrai contact.
+    -->
+    <section id="contact" class="contact">
+      <div class="contact-inner reveal">
+        <div class="contact-glow" aria-hidden="true"></div>
+        <span class="sec-tag">— Contact</span>
+        <h2 class="contact-title">
+          Un projet en tête&nbsp;?<br />
+          Parlons-en <em>ensemble</em>.
+        </h2>
+        <p class="contact-sub">
+          Un logo, un visuel abstrait ou une identité complète&nbsp;? Envoyez-moi votre idée,
+          je vous réponds au plus vite.
+        </p>
+
+        <div class="contact-card">
+          <div class="contact-head">
+            <div class="contact-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span class="contact-label">email</span>
+              <a class="contact-value" id="contact-value" href="mailto:contact.perledesign@gmail.com">contact.perledesign@gmail.com</a>
+            </div>
+          </div>
+          <button class="contact-copy" id="copy-btn" type="button">
+            <span class="copy-default">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              Copier
+            </span>
+            <span class="copy-done">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Copié
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-left">
+        <img class="brand-mark" src="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-192x192.png" alt="" width="22" height="22" />
+        <span>Perle Design</span>
+      </div>
+      <p class="footer-mid">© <span id="year"></span> Perle Design — Tous droits réservés</p>
+      <a class="footer-right" href="#">Retour en haut ↑</a>
+    </div>
+    <p class="footer-legal">
+      Les images, photographies et visuels publiés sont la propriété exclusive de Perle Design.
+      Toute reproduction, modification, diffusion ou utilisation sans autorisation préalable est interdite.
+    </p>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Aperçu de la création">
+    <button class="lb-btn lightbox-close" id="lb-close" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Précédente">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="lb-sheet">
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="" />
+      </figure>
+      <aside class="lb-info">
+        <span class="lb-count" id="lb-count"></span>
+        <h3 class="lb-title" id="lb-title"></h3>
+        <p class="lb-sub" id="lb-sub"></p>
+        <p class="lb-desc" id="lb-desc"></p>
+        <p class="lb-legal">© Perle Design — Tous droits réservés.<br />Toute reproduction, modification, diffusion ou utilisation sans autorisation préalable est interdite.</p>
+      </aside>
+    </div>
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Suivante">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

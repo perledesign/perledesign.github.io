@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrière — Perle Design</title>
+  <meta name="description" content="Le parcours de Perle Design, étape par étape." />
+  <meta name="theme-color" content="#0a080d" />
+  <link rel="icon" href="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-32x32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-180x180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/carriere.css" />
+</head>
+<body class="page-career" id="top">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="index.html" class="brand" aria-label="Perle Design — accueil">
+      <img class="brand-mark" src="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-192x192.png" alt="" width="28" height="28" />
+      <span class="brand-name">Perle</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">design</span>
+    </a>
+    <nav class="nav-mid" aria-label="Navigation principale">
+      <a href="index.html#work">Réalisations</a>
+      <a href="index.html#services">Services</a>
+      <a href="carriere.html" class="is-active" aria-current="page">Carrière</a>
+      <a href="wallpaper-engine.html">Wallpaper Engine</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="index.html#contact" class="nav-cta">
+      <span class="nav-cta-dot"></span>
+      Me contacter
+    </a>
+  </header>
+
+  <main class="career">
+    <!-- ============ INTRO ============ -->
+    <header class="career-hero">
+      <span class="career-pill">Parcours · Perle Design</span>
+      <h1>Mon <span class="career-accent">parcours</span></h1>
+      <p class="career-hint">Faites défiler pour remonter le temps ↓</p>
+    </header>
+
+    <!-- ============ FRISE ============
+         Pour ajouter une étape : copie un bloc <li class="event"> entier.
+         - datetime="AAAA-MM-JJ" : l'année géante en fond se calcule toute seule à partir de là
+         - le texte de <time> : la date affichée
+         - <h2> : le titre de l'étape
+         - <p>  : la description
+         ⚠️ Les 3 étapes ci-dessous sont des MODÈLES à remplacer par ton vrai parcours.
+    -->
+    <ol class="timeline">
+      <li class="event">
+        <time datetime="2022-01-01">2022</time>
+        <h2>Titre de l'étape</h2>
+        <p>Décris ici le début de ton parcours : une formation, un premier poste ou tes premiers projets en design.</p>
+      </li>
+
+      <li class="event">
+        <time datetime="2024-01-01">2024</time>
+        <h2>Titre de l'étape</h2>
+        <p>Une étape clé : un nouveau poste, une entreprise, un client marquant ou une compétence que tu as développée.</p>
+      </li>
+
+      <li class="event">
+        <time datetime="2026-01-01">2026</time>
+        <h2>Perle Design</h2>
+        <p>Aujourd'hui : ce que tu proposes, ton style, ce que tu cherches. Par exemple des logos, des logos e-sport et de l'art abstrait.</p>
+      </li>
+    </ol>
+
+    <!-- ============ FIN ============ -->
+    <section class="career-end">
+      <span class="end-pill">✦ Prochaine étape</span>
+      <h2 class="end-title">Et la suite, ensemble&nbsp;?</h2>
+      <a href="index.html#contact" class="btn btn-primary end-btn">
+        Me contacter
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <div class="footer-left">
+        <img class="brand-mark" src="https://www.perledesign.fr/wp-content/uploads/2026/04/cropped-1.5.1-72ppi-scaled-2-192x192.png" alt="" width="22" height="22" />
+        <span>Perle Design</span>
+      </div>
+      <p class="footer-mid">© <span id="year"></span> Perle Design — Tous droits réservés</p>
+      <a class="footer-right" href="#top">Retour en haut ↑</a>
+    </div>
+    <p class="footer-legal">
+      Les images, photographies et visuels publiés sont la propriété exclusive de Perle Design.
+      Toute reproduction, modification, diffusion ou utilisation sans autorisation préalable est interdite.
+    </p>
+  </footer>
+
+  <script src="assets/carriere.js"></script>
+</body>
+</html>
