@@ -1,0 +1,258 @@
+/* =========================================================
+   Perle Design — Page Carrière
+   Frise animée au scroll (animation-timeline), aux couleurs de la marque.
+   L'année géante et les couleurs par étape sont calculées par carriere.js
+   à partir des dates du HTML.
+   ========================================================= */
+
+/* Propriétés enregistrées : le scroll peut les animer */
+@property --year  { syntax: "<integer>"; inherits: true;  initial-value: 2022; }
+@property --hue   { syntax: "<number>";  inherits: true;  initial-value: 277; }
+@property --sweep { syntax: "<angle>";   inherits: false; initial-value: 360deg; }
+@property --glow  { syntax: "<number>";  inherits: false; initial-value: 0; }
+
+html:has(.page-career) { overflow-x: clip; }
+.page-career {
+  --spectrum: hsl(277 88% 64%), hsl(305 80% 64%), hsl(252 85% 68%);
+  --rail: 50%;
+}
+
+/* Grille « plan » en fond */
+.page-career::before {
+  content: ""; position: fixed; inset: 0; z-index: -3; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 75%);
+  opacity: 0.5;
+}
+
+/* ---------- <main> : porte l'état global du « voyage dans le temps » ---------- */
+.career { position: relative; isolation: isolate; timeline-scope: --history; }
+
+/* Année géante en fond */
+.career::before {
+  counter-reset: year var(--year);
+  content: counter(year);
+  position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none;
+  font: 800 clamp(7rem, 31vw, 32rem) / 1 var(--sans);
+  letter-spacing: -0.07em; font-variant-numeric: tabular-nums;
+  color: hsl(var(--hue) 80% 60% / 0.05);
+  -webkit-text-stroke: 1.5px hsl(var(--hue) 85% 70% / 0.28);
+  opacity: 0;
+}
+
+/* Halo teinté par l'étape en cours */
+.career::after {
+  content: ""; position: fixed; inset: -20vmax; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 22% 28%, hsl(var(--hue) 90% 50% / 0.22), transparent 70%),
+    radial-gradient(34vmax 34vmax at 78% 72%, hsl(calc(var(--hue) + 35) 90% 55% / 0.15), transparent 70%);
+  filter: blur(40px);
+}
+
+/* ---------- Intro ---------- */
+.career-hero {
+  position: relative; z-index: 1; min-height: 100svh;
+  display: grid; place-content: center; justify-items: center; gap: 2rem;
+  padding: 7rem 1.5rem 5rem; text-align: center;
+  view-timeline: --hero block;
+}
+/* Barre de progression de lecture */
+.career-hero::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--spectrum));
+  box-shadow: 0 0 18px hsl(var(--hue) 90% 60% / 0.8);
+  transform-origin: 0 50%;
+}
+.career-pill {
+  padding: 0.55rem 1rem; border: 1px solid var(--line-2); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  font: 500 0.78rem / 1 var(--mono); color: var(--muted);
+}
+.career-hero h1 {
+  margin: 0; font-size: clamp(3rem, 9vw, 8.6rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; text-wrap: balance;
+}
+.career-accent {
+  display: block; padding: 0.04em 0.12em 0.1em;
+  font: italic 400 1.08em / 1 var(--serif); letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--spectrum)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.career-hint { margin: 0; font: 500 0.82rem / 1.4 var(--mono); color: var(--muted); }
+
+/* ---------- Frise ---------- */
+.timeline {
+  position: relative; max-width: 1180px; margin: 0 auto; padding: 15vh 1.5rem 25vh;
+  list-style: none; counter-reset: event;
+  view-timeline: --history block;
+}
+.timeline::before, .timeline::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--rail); z-index: 0; width: 2px; translate: -50% 0;
+}
+.timeline::before { background: linear-gradient(transparent, var(--line) 8%, var(--line) 92%, transparent); }
+.timeline::after {
+  background: linear-gradient(var(--spectrum));
+  box-shadow: 0 0 22px hsl(var(--hue) 90% 60% / 0.7);
+  transform-origin: 50% 0;
+}
+
+/* Chaque étape : carte | point | vide, en alternance */
+.event {
+  --c: 277; --swing: -78deg;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 6rem 1fr; align-content: center;
+  min-height: 95vh; counter-increment: event;
+  view-timeline: --card block;
+  transform-origin: 50% 50%;
+}
+.event:nth-child(even) { --swing: 78deg; }
+.event > * { grid-column: 1; position: relative; z-index: 1; margin: 0; padding-inline: clamp(1.5rem, 3.5vw, 2.75rem); }
+.event:nth-child(even) > *, .event:nth-child(even)::after { grid-column: 3; }
+.event > time { grid-row: 1; }
+.event > h2   { grid-row: 2; }
+.event > p    { grid-row: 3; }
+
+/* Carte en verre avec bordure dessinée au scroll */
+.event::after {
+  content: ""; grid-column: 1; grid-row: 1 / 4; z-index: 0;
+  border: 1px solid transparent; border-radius: 28px;
+  background:
+    linear-gradient(160deg, hsl(var(--c) 45% 14% / 0.85), hsl(270 25% 6% / 0.92)) padding-box,
+    conic-gradient(from 200deg, hsl(var(--c) 95% 68%) var(--sweep), rgba(255, 255, 255, 0.07) var(--sweep)) border-box;
+  box-shadow: 0 50px 100px -40px hsl(var(--c) 95% 45% / 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+/* Point sur la ligne */
+.event::before {
+  content: ""; grid-column: 2; grid-row: 1 / 4; place-self: center;
+  width: 20px; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid hsl(var(--c) 95% 68%); background: var(--bg);
+  box-shadow:
+    0 0 0 6px hsl(var(--c) 95% 65% / 0.12),
+    0 0 calc(var(--glow) * 48px) calc(var(--glow) * 6px) hsl(var(--c) 95% 60% / 0.9),
+    inset 0 0 0 calc(var(--glow) * 5px) hsl(var(--c) 95% 68%);
+}
+.event time {
+  display: block; padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  font: 500 0.85rem / 1 var(--mono); color: hsl(var(--c) 95% 72%);
+}
+/* Grand numéro en contour, en parallaxe dans la carte */
+.event time::after {
+  content: counter(event, decimal-leading-zero);
+  position: absolute; top: 0.6rem; right: clamp(1.25rem, 3vw, 2.25rem);
+  font: italic 400 clamp(4rem, 8vw, 6.5rem) / 1 var(--serif);
+  color: transparent; -webkit-text-stroke: 1px hsl(var(--c) 95% 72% / 0.35);
+  pointer-events: none;
+}
+.event h2 {
+  padding-block: 0.9rem 0.7rem;
+  font: 400 clamp(2.1rem, 4.2vw, 3.6rem) / 1 var(--serif); letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--ink) 42%, hsl(var(--c) 100% 80%) 50%, var(--ink) 58%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.event p {
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem); max-width: 46ch;
+  font-size: 1.05rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Fin ---------- */
+.career-end {
+  position: relative; z-index: 1; min-height: 80vh;
+  display: grid; place-content: center; justify-items: center; gap: 1.75rem;
+  padding: 6rem 1.5rem 5rem; text-align: center;
+  view-timeline: --end block;
+}
+.end-pill {
+  padding: 0.7rem 1.2rem; border-radius: 999px;
+  border: 1px solid rgba(183, 82, 245, 0.45); background: rgba(183, 82, 245, 0.12);
+  box-shadow: 0 0 40px rgba(183, 82, 245, 0.2);
+  font: 500 0.82rem / 1 var(--mono); color: #dcb3fb;
+}
+.end-title {
+  margin: 0; padding: 0 0.1em 0.08em;
+  font: italic 400 clamp(3.2rem, 10vw, 9rem) / 0.95 var(--serif); letter-spacing: -0.035em;
+  background: linear-gradient(90deg, var(--spectrum)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-wrap: balance;
+}
+
+/* ---------- Mobile : la ligne passe à gauche ---------- */
+@media (max-width: 760px) {
+  .timeline { --rail: 2.5rem; padding-inline: 0.75rem 1rem; }
+  .event, .event:nth-child(even) { grid-template-columns: 3.5rem minmax(0, 1fr); --swing: -55deg; transform-origin: 1.75rem 50%; }
+  .event::before { grid-column: 1; }
+  .event > *, .event::after, .event:nth-child(even) > *, .event:nth-child(even)::after { grid-column: 2; }
+}
+
+/* =====================================================================
+   COUCHE ANIMÉE AU SCROLL
+   Tout est dans @supports : sans support, la page s'affiche finie.
+   ===================================================================== */
+@supports (animation-timeline: view()) {
+  .career-hero::before { animation: grow-x linear both; animation-timeline: scroll(root block); }
+  @keyframes grow-x { from { scale: 0 1; } }
+
+  .page-career::before { animation: grid-drift linear both; animation-timeline: scroll(root block); }
+  @keyframes grid-drift { to { background-position: 0 -432px, 0 -432px; } }
+
+  /* @keyframes travel est généré par carriere.js */
+  .career { animation: travel linear both; animation-timeline: --history; animation-range: cover 50vh cover calc(100% - 50vh); }
+
+  .career::before { animation: year-fade linear both; animation-timeline: --history; }
+  @keyframes year-fade {
+    0%       { opacity: 0; scale: 0.8; filter: blur(20px); }
+    16%, 84% { opacity: 1; scale: 1;   filter: blur(0); }
+    100%     { opacity: 0.4; scale: 1.08; }
+  }
+
+  .timeline::after { animation: grow-y linear both; animation-timeline: --history; animation-range: cover 50vh cover calc(100% - 50vh); }
+  @keyframes grow-y { from { scale: 1 0; } }
+
+  .event::after { animation: sweep linear both; animation-timeline: --card; animation-range: cover 15% cover 48%; }
+  @keyframes sweep { from { --sweep: 0deg; } }
+
+  .event::before { animation: dot-pulse linear both; animation-timeline: --card; animation-range: cover 22% cover 78%; }
+  @keyframes dot-pulse { 0%, 100% { scale: 0.7; --glow: 0; } 50% { scale: 1.35; --glow: 1; } }
+
+  .event h2 { animation: shine linear both; animation-timeline: --card; animation-range: cover 30% cover 65%; }
+  @keyframes shine { from { background-position: 100% 0; } }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .career-hero h1 {
+      animation: intro 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both, hero-out linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 85%;
+    }
+    @keyframes intro { from { clip-path: inset(0 0 100% 0); transform: translateY(0.3em); } to { clip-path: inset(-20%); transform: none; } }
+    @keyframes hero-out { to { opacity: 0; scale: 0.72; translate: 0 -12vh; filter: blur(16px); letter-spacing: 0.02em; } }
+
+    .career-hint, .career-pill { animation: soft-out linear both; animation-timeline: --hero; animation-range: exit 0% exit 35%; }
+    @keyframes soft-out { to { opacity: 0; translate: 0 -3rem; } }
+
+    /* Les cartes s'ouvrent sur la ligne comme des pages */
+    .event { animation: hinge linear both; animation-timeline: --card; animation-range: cover; }
+    @keyframes hinge {
+      0%       { opacity: 0; transform: perspective(1600px) rotateY(var(--swing)) translateZ(-180px); }
+      34%, 66% { opacity: 1; transform: perspective(1600px) rotateY(0) translateZ(0); }
+      100%     { opacity: 0; transform: perspective(1600px) rotateY(calc(var(--swing) * -0.55)) translateZ(-140px); }
+    }
+
+    .event > time { animation: reveal linear both; animation-timeline: --card; animation-range: cover 14% cover 32%; }
+    .event > h2 {
+      animation: reveal linear both, shine linear both;
+      animation-timeline: --card, --card;
+      animation-range: cover 17% cover 36%, cover 30% cover 65%;
+    }
+    .event > p { animation: reveal linear both; animation-timeline: --card; animation-range: cover 20% cover 40%; }
+    @keyframes reveal { from { opacity: 0; translate: 0 2.5rem; filter: blur(10px); } }
+
+    .event time::after { animation: drift linear both; animation-timeline: --card; }
+    @keyframes drift { from { translate: 0 5rem; opacity: 0; } 40%, 60% { opacity: 1; } to { translate: 0 -5rem; opacity: 0; } }
+
+    .end-title { animation: stamp linear both; animation-timeline: --end; animation-range: entry 15% entry 75%; }
+    @keyframes stamp { from { opacity: 0; scale: 1.9; filter: blur(24px); letter-spacing: 0.15em; } }
+    .end-pill { animation: pop linear both; animation-timeline: --end; animation-range: entry 5% entry 45%; }
+    @keyframes pop { from { opacity: 0; scale: 0.5; translate: 0 1.5rem; } }
+    .end-btn { animation: reveal linear both; animation-timeline: --end; animation-range: entry 60% entry 95%; }
+  }
+}
