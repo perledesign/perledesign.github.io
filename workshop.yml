@@ -1,0 +1,126 @@
+# =========================================================
+#  Perle Design — mise à jour automatique de la page Wallpaper Engine
+#  Une fois par jour, lit les fonds d'écran publics du Workshop Steam
+#  et réécrit assets/data/workshop-data.js. Aucune clé Steam nécessaire.
+# =========================================================
+name: Mise a jour Wallpaper Engine
+
+on:
+  schedule:
+    - cron: "23 2 * * *"      # tous les jours vers 06:23 heure de La Réunion
+  workflow_dispatch:           # bouton "Run workflow" pour lancer à la main
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperer les fonds d'ecran du Workshop
+        env:
+          STEAM_PROFILE: "https://steamcommunity.com/id/DADesigner"
+          APP_ID: "431960"
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.parse, urllib.request, datetime
+
+          PROFILE = os.environ["STEAM_PROFILE"].rstrip("/")
+          APP = os.environ["APP_ID"]
+          UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8"}
+
+          def get(url, data=None):
+              req = urllib.request.Request(url, data=data, headers=UA)
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          return r.read().decode("utf-8", "replace")
+                  except Exception as e:
+                      print("  essai", attempt + 1, "echoue :", e)
+                      time.sleep(3 * (attempt + 1))
+              raise SystemExit("Steam ne repond pas, on reessaiera demain.")
+
+          # 1) Liste des identifiants publies (toutes les pages du profil)
+          ids, page = [], 1
+          while page <= 40:
+              html = get(f"{PROFILE}/myworkshopfiles/?appid={APP}&p={page}&numperpage=30&browsesort=mostrecent")
+              found = re.findall(r"sharedfiles/filedetails/\?id=(\d+)", html)
+              new = [i for i in dict.fromkeys(found) if i not in ids]
+              if not new:
+                  break
+              ids += new
+              page += 1
+              time.sleep(1)
+          print("Identifiants trouves :", len(ids))
+          if not ids:
+              raise SystemExit("Aucun fond d'ecran trouve : on garde la liste actuelle.")
+
+          # 2) Details de chaque fond d'ecran (API publique, sans cle)
+          details = []
+          for start in range(0, len(ids), 100):
+              chunk = ids[start:start + 100]
+              form = {"itemcount": len(chunk)}
+              for k, i in enumerate(chunk):
+                  form[f"publishedfileids[{k}]"] = i
+              raw = get("https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/",
+                        urllib.parse.urlencode(form).encode())
+              details += json.loads(raw)["response"].get("publishedfiledetails", [])
+
+          TYPES = {"scene": "Scene", "video": "Video", "web": "Web", "application": "Application"}
+          items = []
+          for d in details:
+              if d.get("result") != 1 or d.get("visibility", 0) != 0:
+                  continue
+              tags = [t.get("tag", "") for t in d.get("tags", [])]
+              kind = next((TYPES[t.lower()] for t in tags if t.lower() in TYPES), "")
+              items.append({
+                  "id": d["publishedfileid"],
+                  "title": d.get("title", "").strip(),
+                  "preview": d.get("preview_url", ""),
+                  "type": kind,
+                  "tags": [t for t in tags if t.lower() not in TYPES][:6],
+                  "created": d.get("time_created", 0),
+                  "updated": d.get("time_updated", 0),
+                  "subs": d.get("lifetime_subscriptions", d.get("subscriptions", 0)),
+                  "favs": d.get("lifetime_favorited", d.get("favorited", 0)),
+                  "url": f"https://steamcommunity.com/sharedfiles/filedetails/?id={d['publishedfileid']}",
+              })
+          items.sort(key=lambda x: x["created"], reverse=True)
+          print("Fonds d'ecran publics :", len(items))
+
+          # Si rien n'a change depuis la derniere fois, on ne touche pas au fichier
+          try:
+              old_txt = open("assets/data/workshop-data.js", encoding="utf-8").read()
+              old = json.loads(old_txt.split("window.WORKSHOP = ", 1)[1].rstrip().rstrip(";"))
+              if old.get("items") == items:
+                  print("Aucun changement dans la liste.")
+                  raise SystemExit(0)
+          except (FileNotFoundError, IndexError, ValueError):
+              pass
+
+          data = {
+              "updated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "profile": f"{PROFILE}/myworkshopfiles/?appid={APP}",
+              "count": len(items),
+              "items": items,
+          }
+          os.makedirs("assets/data", exist_ok=True)
+          with open("assets/data/workshop-data.js", "w", encoding="utf-8") as f:
+              f.write("/* Fichier genere automatiquement par .github/workflows/workshop.yml : ne pas modifier a la main */\n")
+              f.write("window.WORKSHOP = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+          PY
+
+      - name: Enregistrer si la liste a change
+        run: |
+          git config user.name "workshop-bot"
+          git config user.email "workshop-bot@users.noreply.github.com"
+          git add assets/data/workshop-data.js
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Mise a jour automatique des fonds d'ecran Wallpaper Engine"
+            git push
+          fi
