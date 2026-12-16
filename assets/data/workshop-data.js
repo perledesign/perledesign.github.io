@@ -1,6 +1,6 @@
 /* Fichier genere automatiquement par .github/workflows/workshop.yml : ne pas modifier a la main */
 window.WORKSHOP = {
- "updated": "2026-12-15T21:54:46Z",
+ "updated": "2026-12-16T13:37:31Z",
  "profile": "https://steamcommunity.com/id/DADesigner/myworkshopfiles/?appid=431960",
  "count": 104,
  "items": [
@@ -210,7 +210,7 @@ window.WORKSHOP = {
    ],
    "created": 1700482656,
    "updated": 1700482656,
-   "subs": 2062,
+   "subs": 2064,
    "favs": 104,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3089730627"
   },
@@ -347,7 +347,7 @@ window.WORKSHOP = {
    ],
    "created": 1666880008,
    "updated": 1667313280,
-   "subs": 1652,
+   "subs": 1653,
    "favs": 84,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2880567728"
   },
@@ -364,7 +364,7 @@ window.WORKSHOP = {
    ],
    "created": 1666367057,
    "updated": 1666367057,
-   "subs": 856,
+   "subs": 857,
    "favs": 37,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2877981136"
   },
@@ -638,7 +638,7 @@ window.WORKSHOP = {
    ],
    "created": 1631887711,
    "updated": 1631887711,
-   "subs": 1779,
+   "subs": 1780,
    "favs": 54,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2604183440"
   },
@@ -655,7 +655,7 @@ window.WORKSHOP = {
    ],
    "created": 1631806402,
    "updated": 1631806402,
-   "subs": 693,
+   "subs": 694,
    "favs": 18,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2603455843"
   },
@@ -689,7 +689,7 @@ window.WORKSHOP = {
    ],
    "created": 1626539760,
    "updated": 1626539760,
-   "subs": 9723,
+   "subs": 9724,
    "favs": 375,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2549767011"
   },
@@ -945,7 +945,7 @@ window.WORKSHOP = {
    "created": 1611422273,
    "updated": 1611422273,
    "subs": 20990,
-   "favs": 535,
+   "favs": 536,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2371399518"
   },
   {
@@ -1728,7 +1728,7 @@ window.WORKSHOP = {
    "created": 1576604484,
    "updated": 1576604484,
    "subs": 61757,
-   "favs": 2377,
+   "favs": 2378,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1939122543"
   },
   {
