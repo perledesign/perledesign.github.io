@@ -1,6 +1,6 @@
 /* Fichier genere automatiquement par .github/workflows/workshop.yml : ne pas modifier a la main */
 window.WORKSHOP = {
- "updated": "2026-12-26T08:51:24Z",
+ "updated": "2026-12-27T09:04:47Z",
  "profile": "https://steamcommunity.com/id/DADesigner/myworkshopfiles/?appid=431960",
  "count": 104,
  "items": [
@@ -157,7 +157,7 @@ window.WORKSHOP = {
    ],
    "created": 1710494784,
    "updated": 1710494784,
-   "subs": 1076,
+   "subs": 1078,
    "favs": 61,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3184462504"
   },
@@ -192,7 +192,7 @@ window.WORKSHOP = {
    ],
    "created": 1710185110,
    "updated": 1710185110,
-   "subs": 1064,
+   "subs": 1067,
    "favs": 65,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3179463988"
   },
@@ -210,7 +210,7 @@ window.WORKSHOP = {
    ],
    "created": 1700482656,
    "updated": 1700482656,
-   "subs": 2081,
+   "subs": 2087,
    "favs": 105,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3089730627"
   },
@@ -313,7 +313,7 @@ window.WORKSHOP = {
    ],
    "created": 1668076290,
    "updated": 1668076290,
-   "subs": 2310,
+   "subs": 2311,
    "favs": 74,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2886731886"
   },
@@ -347,7 +347,7 @@ window.WORKSHOP = {
    ],
    "created": 1666880008,
    "updated": 1667313280,
-   "subs": 1661,
+   "subs": 1662,
    "favs": 84,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2880567728"
   },
@@ -364,7 +364,7 @@ window.WORKSHOP = {
    ],
    "created": 1666367057,
    "updated": 1666367057,
-   "subs": 872,
+   "subs": 873,
    "favs": 37,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2877981136"
   },
@@ -382,7 +382,7 @@ window.WORKSHOP = {
    ],
    "created": 1666291945,
    "updated": 1667313533,
-   "subs": 9495,
+   "subs": 9499,
    "favs": 455,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2877644015"
   },
@@ -451,7 +451,7 @@ window.WORKSHOP = {
    ],
    "created": 1642577561,
    "updated": 1642656269,
-   "subs": 271,
+   "subs": 272,
    "favs": 14,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2724445996"
   },
@@ -468,7 +468,7 @@ window.WORKSHOP = {
    ],
    "created": 1642160985,
    "updated": 1642161132,
-   "subs": 632,
+   "subs": 633,
    "favs": 15,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2718783383"
   },
@@ -502,7 +502,7 @@ window.WORKSHOP = {
    ],
    "created": 1641544430,
    "updated": 1641544430,
-   "subs": 7695,
+   "subs": 7697,
    "favs": 289,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2710886315"
   },
@@ -944,7 +944,7 @@ window.WORKSHOP = {
    ],
    "created": 1611422273,
    "updated": 1611422273,
-   "subs": 20995,
+   "subs": 20996,
    "favs": 536,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2371399518"
   },
@@ -1727,8 +1727,8 @@ window.WORKSHOP = {
    ],
    "created": 1576604484,
    "updated": 1576604484,
-   "subs": 61767,
-   "favs": 2380,
+   "subs": 61768,
+   "favs": 2381,
    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1939122543"
   },
   {
